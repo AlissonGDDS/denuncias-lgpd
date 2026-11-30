@@ -1,0 +1,14 @@
+{% extends "denuncias/base.html" %}
+{% block titulo %}Entrar{% endblock %}
+{% block cabecalho %}Área da equipe{% endblock %}
+{% block subcabecalho %}<p>Acesso restrito a analistas autorizados. Os acessos são registrados.</p>{% endblock %}
+{% block conteudo %}
+  <form method="post" class="card" novalidate style="max-width:420px">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="erro">{{ form.non_field_errors }}</div>{% endif %}
+    {% include "denuncias/_campo.html" with campo=form.username %}
+    {% include "denuncias/_campo.html" with campo=form.password %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="botao" type="submit">Entrar</button>
+  </form>
+{% endblock %}

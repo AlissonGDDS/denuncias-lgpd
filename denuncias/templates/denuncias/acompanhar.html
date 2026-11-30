@@ -1,0 +1,44 @@
+{% extends "denuncias/base.html" %}
+{% block titulo %}Acompanhar denúncia{% endblock %}
+{% block cabecalho %}Acompanhar denúncia{% endblock %}
+{% block conteudo %}
+  {% if denuncia %}
+    <div class="card">
+      <p>Protocolo <strong>{{ denuncia.protocolo }}</strong> · Status atual:
+        <span class="selo {{ denuncia.status }}">{{ denuncia.get_status_display }}</span></p>
+
+      <h2>Andamento</h2>
+      <ul class="linha-tempo">
+        {% for a in denuncia.andamentos.all %}
+          <li>
+            <strong>{{ a.get_status_display }}</strong> <span class="suave">· {{ a.criado_em|date:"d/m/Y H:i" }}</span>
+            {% if a.mensagem_publica %}<div>{{ a.mensagem_publica }}</div>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    {% if not denuncia.anonima %}
+      <div class="card">
+        <h2 style="margin-top:0">Seus dados de identificação</h2>
+        <p>Você se identificou nesta denúncia. Pode apagar seu nome e contato a qualquer momento; a denúncia continua, de forma anônima.</p>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="protocolo" value="{{ form.protocolo.value }}">
+          <input type="hidden" name="senha" value="{{ form.senha.value }}">
+          <input type="hidden" name="acao" value="remover_dados">
+          <button class="botao perigo" type="submit">Apagar meus dados de identificação</button>
+        </form>
+      </div>
+    {% endif %}
+  {% else %}
+    <p class="suave">Informe o protocolo e a senha que você recebeu ao enviar. Não precisa se identificar.</p>
+    <form method="post" class="card" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="erro">{{ form.non_field_errors }}</div>{% endif %}
+      {% include "denuncias/_campo.html" with campo=form.protocolo %}
+      {% include "denuncias/_campo.html" with campo=form.senha %}
+      <button class="botao" type="submit">Ver andamento</button>
+    </form>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "denuncias/base.html" %}
+{% block titulo %}{{ denuncia.protocolo }}{% endblock %}
+{% block cabecalho %}{{ denuncia.protocolo }} <span class="selo {{ denuncia.status }}">{{ denuncia.get_status_display }}</span>{% endblock %}
+{% block conteudo %}
+  <p><a href="{% url 'painel_lista' %}">← Voltar à lista</a></p>
+
+  <div class="card">
+    <p><strong>Tipo:</strong> {{ denuncia.get_tipo_display }}<br>
+       <strong>Empresa/área:</strong> {{ denuncia.empresa }}<br>
+       <strong>Origem:</strong> {{ denuncia.get_vinculo_display }}<br>
+       <strong>Data do fato:</strong> {{ denuncia.data_ocorrencia|date:"d/m/Y"|default:"não informada" }}<br>
+       <strong>Recebida em:</strong> {{ denuncia.criado_em|date:"d/m/Y H:i" }}</p>
+
+    <h2>Relato</h2>
+    <p style="white-space:pre-wrap">{{ denuncia.descricao }}</p>
+
+    <h2>Denunciante</h2>
+    {% if denuncia.anonima %}
+      <p class="suave">Denúncia anônima: nenhum dado de identificação foi guardado.</p>
+    {% else %}
+      <div class="aviso">Dados sigilosos: use apenas para apurar esta denúncia. Proteja o denunciante contra qualquer retaliação.</div>
+      <p><strong>Nome:</strong> {{ denuncia.nome_denunciante|default:"não informado" }}<br>
+         <strong>Contato:</strong> {{ denuncia.contato_denunciante|default:"não informado" }}<br>
+         <strong>Consentimento dado em:</strong> {{ denuncia.consentimento_em|date:"d/m/Y H:i" }}</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Histórico</h2>
+    <ul class="linha-tempo">
+      {% for a in andamentos %}
+        <li>
+          <strong>{{ a.get_status_display }}</strong>
+          <span class="suave">· {{ a.criado_em|date:"d/m/Y H:i" }}{% if a.autor %} · {{ a.autor.username }}{% endif %}</span>
+          {% if a.mensagem_publica %}<div>{{ a.mensagem_publica }}</div>{% endif %}
+          {% if a.nota_interna %}<div class="nota-interna"><strong>Nota interna:</strong> {{ a.nota_interna }}</div>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <form method="post" class="card" novalidate>
+    <h2 style="margin-top:0">Registrar andamento</h2>
+    {% csrf_token %}
+    {% include "denuncias/_campo.html" with campo=form.status %}
+    {% include "denuncias/_campo.html" with campo=form.mensagem_publica %}
+    {% include "denuncias/_campo.html" with campo=form.nota_interna %}
+    <button class="botao" type="submit">Salvar</button>
+  </form>
+{% endblock %}

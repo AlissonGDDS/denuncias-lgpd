@@ -1,0 +1,118 @@
+{% extends "denuncias/base.html" %}
+{% block titulo %}LGPD · Termos e privacidade{% endblock %}
+{% block cabecalho %}Termos de Uso e Política de Privacidade{% endblock %}
+{% block subcabecalho %}<p>Em linguagem simples: o que fazemos com os seus dados neste canal, seus direitos e as regras de uso (Lei nº 13.709/2018, a LGPD).</p>{% endblock %}
+
+{% block conteudo %}
+  <div class="aviso">
+    <strong>Importante:</strong> este sistema foi desenvolvido seguindo os princípios da Lei Geral de Proteção de Dados.
+    É um projeto acadêmico (Projeto Integrador VI-B): antes de uso real, este texto precisa de revisão jurídica.
+  </div>
+
+  <nav class="indice" aria-label="Neste documento">
+    <a href="#dados">Dados coletados</a>
+    <a href="#finalidade">Finalidade</a>
+    <a href="#base-legal">Base legal</a>
+    <a href="#compartilhamento">Compartilhamento</a>
+    <a href="#seguranca">Segurança</a>
+    <a href="#retencao">Retenção</a>
+    <a href="#direitos">Seus direitos</a>
+    <a href="#termos">Termos de uso</a>
+    <a href="#lei-sistema">Da lei ao sistema</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <div class="card documento">
+    <h2 id="dados" style="margin-top:0">1. Coleta e uso de dados</h2>
+    <p>Coletamos apenas o necessário para apurar a denúncia:</p>
+    <ul>
+      <li><strong>Denúncia anônima:</strong> o relato, o tipo de ocorrência, a empresa ou área envolvida, a sua relação com a empresa e a data do fato (se você informar). <strong>Não guardamos nome, contato nem o seu endereço de IP.</strong></li>
+      <li><strong>Denúncia identificada:</strong> tudo o que está acima, mais o seu nome (opcional) e um meio de contato, guardados criptografados e somente porque você escolheu se identificar.</li>
+      <li><strong>Equipe de análise:</strong> o registro de acessos (usuário, ação, data e IP de quem trabalha no sistema) para a trilha de auditoria.</li>
+    </ul>
+
+    <h2 id="finalidade">2. Finalidade do tratamento</h2>
+    <p>Os dados são usados exclusivamente para:</p>
+    <ul>
+      <li>receber, analisar e tratar a denúncia de incidente ou prática inadequada;</li>
+      <li>informar o andamento a quem denunciou;</li>
+      <li>manter o histórico necessário para fins legais e de prestação de contas.</li>
+    </ul>
+    <p>Não usamos os dados para nenhum outro fim.</p>
+
+    <h2 id="base-legal">3. Base legal</h2>
+    <ul>
+      <li><strong>Denúncia anônima:</strong> não há dado pessoal do denunciante.</li>
+      <li><strong>Denúncia identificada:</strong> o seu <strong>consentimento</strong> (art. 7º, I da LGPD), que você pode retirar a qualquer momento.</li>
+    </ul>
+
+    <h2 id="compartilhamento">4. Compartilhamento de dados</h2>
+    <p>Não compartilhamos dados pessoais com terceiros, exceto:</p>
+    <ul>
+      <li>por determinação judicial ou requisição de autoridade competente;</li>
+      <li>para cumprimento de obrigação legal ou regulatória (por exemplo, comunicação de incidente à ANPD, quando aplicável).</li>
+    </ul>
+
+    <h2 id="seguranca">5. Como protegemos seus dados</h2>
+    <ul>
+      <li>O texto da denúncia, o nome, o contato e as notas internas ficam <strong>criptografados</strong> no banco de dados.</li>
+      <li>Só analistas autorizados, com login e senha, acessam as denúncias.</li>
+      <li>Cada acesso da equipe fica registrado (quem, o quê e quando), e esse registro não pode ser editado nem apagado pelo sistema.</li>
+      <li>A senha de acompanhamento não é guardada: só uma versão irreversível dela.</li>
+      <li>Em produção, toda a comunicação é protegida por HTTPS.</li>
+    </ul>
+
+    <h2 id="retencao">6. Por quanto tempo guardamos</h2>
+    <p>Denúncias encerradas (concluídas ou arquivadas) são eliminadas automaticamente após {{ retencao_dias }} dias. Seus dados de identificação podem ser apagados antes disso, a seu pedido.</p>
+
+    <h2 id="direitos">7. Seus direitos como titular</h2>
+    <ul>
+      <li><strong>Eliminar seus dados de identificação e revogar o consentimento:</strong> você mesmo faz isso, a qualquer momento, na página <a href="{% url 'acompanhar' %}">Acompanhar</a>. A denúncia continua, de forma anônima.</li>
+      <li><strong>Confirmar o tratamento, acessar, corrigir e pedir portabilidade dos dados:</strong> envie o pedido ao Encarregado (contato no final desta página).</li>
+      <li><strong>Saber com quem os dados são compartilhados:</strong> veja a seção 4.</li>
+    </ul>
+  </div>
+
+  <div class="card documento">
+    <h2 id="termos" style="margin-top:0">8. Termos de uso</h2>
+    <h3>Quem pode usar</h3>
+    <p>Colaboradores, parceiros, prestadores de serviço e terceiros que queiram relatar vazamentos de dados, práticas inadequadas de segurança ou atividades suspeitas.</p>
+    <h3>Para quem denuncia</h3>
+    <ul>
+      <li>Relate fatos de boa-fé, de forma clara e objetiva.</li>
+      <li>Não inclua dados pessoais de terceiros além do estritamente necessário.</li>
+      <li>Não use o canal para ofensas, trotes ou qualquer fim ilícito.</li>
+      <li>Guarde o protocolo e a senha: sem eles não é possível acompanhar a denúncia, e a senha não pode ser recuperada.</li>
+    </ul>
+    <h3>Para a equipe de análise</h3>
+    <ul>
+      <li>O acesso é restrito a analistas autorizados e serve apenas para apurar a denúncia.</li>
+      <li>É proibida qualquer forma de retaliação contra o denunciante.</li>
+      <li>Toda consulta é registrada na trilha de auditoria.</li>
+    </ul>
+    <h3>Limitação</h3>
+    <p>Este é um projeto acadêmico, oferecido sem garantia de disponibilidade contínua.</p>
+  </div>
+
+  <h2 id="lei-sistema" style="margin-top:36px">9. Da lei ao sistema</h2>
+  <p class="suave">Como cada exigência da LGPD virou uma decisão concreta neste canal.</p>
+  <div class="tabela-rolavel">
+    <table class="tabela-texto">
+      <thead><tr><th style="width:30%">O que a LGPD pede</th><th>Como o sistema cumpre</th></tr></thead>
+      <tbody>
+        <tr><td>Necessidade (art. 6º, III)</td><td>A denúncia anônima descarta nome e contato e não guarda IP. Só pedimos o essencial.</td></tr>
+        <tr><td>Finalidade (art. 6º, I)</td><td>Os dados servem só para apurar a denúncia, e isso é dito no formulário.</td></tr>
+        <tr><td>Segurança (art. 6º, VII)</td><td>Criptografia dos dados sensíveis no banco, acesso restrito por permissão e HTTPS em produção.</td></tr>
+        <tr><td>Transparência e livre acesso (art. 6º, IV e VI)</td><td>Esta página, o acompanhamento por protocolo e senha e o contato do Encarregado.</td></tr>
+        <tr><td>Responsabilização (art. 6º, X)</td><td>Trilha de auditoria de logins, acessos negados, aberturas e mudanças de denúncias, que não pode ser editada.</td></tr>
+        <tr><td>Consentimento (art. 7º, I)</td><td>Quem se identifica precisa marcar o consentimento, e a data fica registrada.</td></tr>
+        <tr><td>Direitos do titular (art. 18) e eliminação (art. 16)</td><td>O titular apaga os próprios dados quando quiser, e as denúncias encerradas são eliminadas após {{ retencao_dias }} dias.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" id="contato" style="margin-top:36px">
+    <h2 style="margin-top:0">10. Fale com o Encarregado (DPO)</h2>
+    <p>Dúvidas ou pedidos sobre os seus dados pessoais: <a href="mailto:{{ encarregado_email }}">{{ encarregado_email }}</a>.</p>
+  </div>
+{% endblock %}

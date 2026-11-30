@@ -1,0 +1,39 @@
+{% extends "denuncias/base.html" %}
+{% block titulo %}Nova denúncia{% endblock %}
+{% block cabecalho %}Nova denúncia{% endblock %}
+{% block subcabecalho %}<p>Leva poucos minutos. Só pedimos o necessário para apurar o caso.</p>{% endblock %}
+{% block conteudo %}
+  <form method="post" class="card" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="erro">{{ form.non_field_errors }}</div>{% endif %}
+
+    {% include "denuncias/_campo.html" with campo=form.vinculo %}
+    {% include "denuncias/_campo.html" with campo=form.tipo %}
+    {% include "denuncias/_campo.html" with campo=form.empresa %}
+    {% include "denuncias/_campo.html" with campo=form.data_ocorrencia %}
+    {% include "denuncias/_campo.html" with campo=form.descricao %}
+
+    <h2>Identificação</h2>
+    {% include "denuncias/_campo.html" with campo=form.anonima %}
+
+    <div id="bloco-identificacao">
+      <div class="aviso">Se você se identificar, guardaremos seu nome e contato <strong>criptografados</strong>, usados só para apurar esta denúncia. Você pode apagá-los depois, quando quiser.</div>
+      {% include "denuncias/_campo.html" with campo=form.nome %}
+      {% include "denuncias/_campo.html" with campo=form.contato %}
+      {% include "denuncias/_campo.html" with campo=form.consentimento %}
+    </div>
+
+    <button class="botao" type="submit">Enviar denúncia</button>
+  </form>
+
+  <script>
+    // Mostra os campos de identificação só quando "anônima" está desmarcada.
+    (function () {
+      var caixa = document.getElementById("{{ form.anonima.id_for_label }}");
+      var bloco = document.getElementById("bloco-identificacao");
+      function atualizar() { bloco.style.display = caixa.checked ? "none" : "block"; }
+      caixa.addEventListener("change", atualizar);
+      atualizar();
+    })();
+  </script>
+{% endblock %}

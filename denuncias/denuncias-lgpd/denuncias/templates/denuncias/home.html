@@ -1,0 +1,72 @@
+{% extends "denuncias/base.html" %}
+{% block titulo %}Início{% endblock %}
+{% block classe_main %}pagina-home{% endblock %}
+
+{% block faixa %}
+<section class="hero">
+  <svg class="ico deco" aria-hidden="true"><use href="#i-shield-lock"/></svg>
+  <div class="container">
+    <p class="eyebrow">Canal confidencial de denúncias</p>
+    <h1>Relate vazamentos de dados com segurança e sigilo</h1>
+    <p class="lead">Colaboradores, parceiros e terceiros podem denunciar incidentes de segurança e práticas inadequadas. Você pode ficar anônimo e acompanhar tudo com um número de protocolo.</p>
+    <div class="acoes">
+      <a class="botao" href="{% url 'nova_denuncia' %}">Fazer uma denúncia <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a class="botao contorno" href="{% url 'acompanhar' %}">Acompanhar denúncia</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block conteudo %}
+  <div class="destaques">
+    <div class="card">
+      <span class="icone"><svg class="ico"><use href="#i-user-x"/></svg></span>
+      <div><h3>Anonimato opcional</h3><p>Se preferir, não guardamos nome nem contato.</p></div>
+    </div>
+    <div class="card">
+      <span class="icone"><svg class="ico"><use href="#i-lock"/></svg></span>
+      <div><h3>Dados criptografados</h3><p>O texto da denúncia fica protegido no banco de dados.</p></div>
+    </div>
+    <div class="card">
+      <span class="icone"><svg class="ico"><use href="#i-eye"/></svg></span>
+      <div><h3>Acesso auditado</h3><p>Cada leitura feita pela equipe fica registrada.</p></div>
+    </div>
+  </div>
+
+  <section class="secao">
+    <div class="titulo-secao">
+      <p class="eyebrow">Passo a passo</p>
+      <h2>Como funciona</h2>
+      <p>Três etapas simples, sem precisar se identificar.</p>
+    </div>
+    <div class="passos">
+      <div class="passo"><div class="numero">1</div><h3>Relate o que aconteceu</h3><p>Preencha o formulário e escolha se quer denunciar de forma anônima ou identificada.</p></div>
+      <div class="passo"><div class="numero">2</div><h3>Guarde protocolo e senha</h3><p>Você recebe os dois ao enviar. A senha aparece só uma vez e não pode ser recuperada.</p></div>
+      <div class="passo"><div class="numero">3</div><h3>Acompanhe o andamento</h3><p>Use o protocolo e a senha para ver o status da apuração quando quiser.</p></div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="titulo-secao">
+      <p class="eyebrow">Compromisso com a LGPD</p>
+      <h2>Como protegemos você</h2>
+      <p>O próprio sistema foi feito para cumprir a lei de proteção de dados.</p>
+    </div>
+    <div class="recursos">
+      <div class="card recurso"><span class="icone"><svg class="ico"><use href="#i-user-x"/></svg></span><h3>Anonimato</h3><p>A denúncia anônima não guarda nenhum dado de identificação, nem o seu IP.</p></div>
+      <div class="card recurso"><span class="icone"><svg class="ico"><use href="#i-lock"/></svg></span><h3>Sigilo</h3><p>Texto, nome e contato são criptografados. Só a equipe autorizada consegue ler.</p></div>
+      <div class="card recurso"><span class="icone"><svg class="ico"><use href="#i-clipboard"/></svg></span><h3>Rastro de acesso</h3><p>Toda abertura de denúncia pela equipe é registrada e não pode ser apagada.</p></div>
+      <div class="card recurso"><span class="icone"><svg class="ico"><use href="#i-key"/></svg></span><h3>Seus direitos</h3><p>Você pode apagar seus dados de identificação quando quiser. <a href="{% url 'privacidade' %}">Saiba mais</a>.</p></div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block depois %}
+<section class="chamada">
+  <div class="container">
+    <h2>Viu algo errado? Fale com segurança.</h2>
+    <p>Sua denúncia ajuda a proteger os dados de muitas pessoas. Leva poucos minutos.</p>
+    <a class="botao" href="{% url 'nova_denuncia' %}">Fazer uma denúncia <svg class="ico"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+{% endblock %}

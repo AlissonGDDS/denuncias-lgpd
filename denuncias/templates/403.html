@@ -1,0 +1,7 @@
+{% extends "denuncias/base.html" %}
+{% block titulo %}Acesso negado{% endblock %}
+{% block cabecalho %}Acesso negado{% endblock %}
+{% block conteudo %}
+  <p>Você não tem permissão para ver esta página. Esta tentativa foi registrada.</p>
+  <a class="botao secundario" href="{% url 'home' %}">Voltar ao início</a>
+{% endblock %}

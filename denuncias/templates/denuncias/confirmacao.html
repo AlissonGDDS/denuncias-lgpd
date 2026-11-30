@@ -1,0 +1,19 @@
+{% extends "denuncias/base.html" %}
+{% block titulo %}Denúncia enviada{% endblock %}
+{% block cabecalho %}Denúncia enviada ✔{% endblock %}
+{% block subcabecalho %}<p>Obrigado por ajudar a proteger dados e pessoas.</p>{% endblock %}
+{% block conteudo %}
+  <div class="card">
+    <strong>Número do protocolo</strong>
+    <div class="recibo">{{ recibo.protocolo }}</div>
+    <strong>Senha de acompanhamento</strong>
+    <div class="recibo">{{ recibo.senha }}</div>
+  </div>
+
+  <div class="aviso">
+    <strong>Anote agora.</strong> Esta senha aparece <strong>só desta vez</strong> e não conseguimos recuperá-la
+    (nós também não a guardamos). Sem ela, você não consegue acompanhar a denúncia.
+  </div>
+
+  <a class="botao secundario" href="{% url 'acompanhar' %}">Ir para acompanhamento</a>
+{% endblock %}
